@@ -1,0 +1,24 @@
+[Unit]
+Description=Pet and stats page on the small screen
+After=pihole-FTL.service time-sync.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/pi-dashboard/dashboard.py
+DynamicUser=yes
+SupplementaryGroups=video input
+StateDirectory=pi-dashboard
+LoadCredential=pihole:/etc/pi-dashboard/pihole-app-password
+Environment=DASH_VT=8
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty8
+Restart=always
+RestartSec=15
+Nice=10
+MemoryMax=100M
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
